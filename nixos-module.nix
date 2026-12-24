@@ -155,6 +155,10 @@ in
           lib.optionalAttrs (cfg.secretKeyFile != null) {
             SECRET_KEY_FILE = cfg.secretKeyFile;
           }
+          // {
+            LIBRESEERR_HOST = cfg.host;
+            LIBRESEERR_PORT = toString cfg.port;
+          }
           // lib.mapAttrsToList (name: value: "${name}=${value}") cfg.environment;
         EnvironmentFiles = cfg.environmentFiles;
 
