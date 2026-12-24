@@ -66,6 +66,8 @@ stdenv.mkDerivation {
     # Wrapper script: copies the (read-only) store source to a writable data
     # directory, then runs gunicorn from there so the app's data/ path is
     # writable (config.json, requests.json, users.json, secret_key).
+    export SOURCE_DIR="$out/share/libreseerr"
+    export GUNICORN="${pythonEnv}/bin/gunicorn"
     mkdir -p $out/bin
     substituteAll templates/libreseerr-start.sh $out/bin/libreseerr-start
     chmod +x $out/bin/libreseerr-start
