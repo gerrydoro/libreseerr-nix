@@ -151,15 +151,14 @@ in
             null;
         ReadWritePaths = [ cfg.dataDir ];
 
-        Environment =
-          lib.optionalAttrs (cfg.secretKeyFile != null) {
-            SECRET_KEY_FILE = cfg.secretKeyFile;
-          }
-          // {
-            LIBRESEERR_HOST = cfg.host;
-            LIBRESEERR_PORT = toString cfg.port;
-          }
-          // lib.mapAttrsToList (name: value: "${name}=${value}") cfg.environment;
+        Environment = {
+          LIBRESEERR_HOST = cfg.host;
+          LIBRESEERR_PORT = toString cfg.port;
+        }
+        // lib.optionalAttrs (cfg.secretKeyFile != null) {
+          SECRET_KEY_FILE = cfg.secretKeyFile;
+        }
+        // cfg.environment;
         EnvironmentFiles = cfg.environmentFiles;
 
         # Copy the store source to the writable data dir, then launch gunicorn
