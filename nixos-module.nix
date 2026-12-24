@@ -140,7 +140,7 @@ in
         Type = "exec";
         User = cfg.user;
         Group = cfg.group;
-        WorkingDirectory = "${cfg.dataDir}/app";
+        WorkingDirectory = cfg.dataDir;
 
         # The data directory is created and owned by the service user when it
         # sits directly under /var/lib.
@@ -150,10 +150,6 @@ in
           else
             null;
         ReadWritePaths = [ cfg.dataDir ];
-
-        # The wrapper copies the store source into this directory at runtime;
-        # create it ahead of time so systemd's WorkingDirectory check passes.
-        ExecStartPre = "+install -d -m 0755 -o ${cfg.user} -g ${cfg.group} ${cfg.dataDir}/app";
 
         Environment = lib.mapAttrsToList (name: value: "${name}=${value}") (
           {
