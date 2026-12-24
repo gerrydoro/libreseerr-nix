@@ -10,7 +10,6 @@
   lib,
   stdenv,
   python312Packages,
-  makeWrapper,
 }:
 
 let
@@ -48,12 +47,6 @@ stdenv.mkDerivation {
     );
   };
 
-  nativeBuildInputs = [ makeWrapper ];
-
-  # Values made available to substituteAll in the install phase.
-  SOURCE_DIR = "$out/share/libreseerr";
-  GUNICORN = "${pythonEnv}/bin/gunicorn";
-
   installPhase = ''
     runHook preInstall
 
@@ -66,10 +59,11 @@ stdenv.mkDerivation {
     # Wrapper script: copies the (read-only) store source to a writable data
     # directory, then runs gunicorn from there so the app's data/ path is
     # writable (config.json, requests.json, users.json, secret_key).
-    export SOURCE_DIR="$out/share/libreseerr"
-    export GUNICORN="${pythonEnv}/bin/gunicorn"
+    SOURCE_DIR="$out/share/libreseerr"
+    GUNICORN="${pythonEnv}/bin/gunicorn"
     mkdir -p $out/bin
-    substituteAll templates/libreseerr-start.sh $out/bin/libreseerr-start
+    sed -e "s|@SOURCE_DIR@|$SOURCE_DIR|g" -e "s|@GUNICORN@|$GUNICORN|g" \
+        templates/libreseerr-start.sh > $out/bin/libreseerr-start
     chmod +x $out/bin/libreseerr-start
 
     runHook postInstall
