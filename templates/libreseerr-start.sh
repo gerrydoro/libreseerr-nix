@@ -16,8 +16,8 @@ install -m 0644 @SOURCE_DIR@/bookshelf.py "$APP_DIR/"
 install -m 0644 @SOURCE_DIR@/readarr.py "$APP_DIR/"
 install -m 0644 @SOURCE_DIR@/lazylibrarian.py "$APP_DIR/"
 install -m 0644 @SOURCE_DIR@/oidc.py "$APP_DIR/"
-cp -r @SOURCE_DIR@/templates "$APP_DIR/"
-cp -r @SOURCE_DIR@/static "$APP_DIR/"
+cp -rf @SOURCE_DIR@/templates "$APP_DIR/"
+cp -rf @SOURCE_DIR@/static "$APP_DIR/"
 
 cd "$APP_DIR"
 
