@@ -9,6 +9,9 @@ APP_DIR="$DATA_DIR/app"
 
 mkdir -p "$APP_DIR/data"
 
+# Make everything writable so we can overwrite files from previous runs
+chmod -R u+w "$APP_DIR" 2>/dev/null || true
+
 # Copy source from the store to the writable location.
 # Use install (not cp) so it overwrites read-only files from previous runs.
 install -m 0644 @SOURCE_DIR@/app.py "$APP_DIR/"
