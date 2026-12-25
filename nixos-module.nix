@@ -151,9 +151,6 @@ in
             null;
         ReadWritePaths = [ cfg.dataDir ];
 
-        # Create the app subdirectory so the wrapper can copy the store source into it.
-        ExecStartPre = "mkdir -p ${cfg.dataDir}/app";
-
         Environment = lib.mapAttrsToList (name: value: "${name}=${value}") (
           {
             LIBRESEERR_HOST = cfg.host;

@@ -10,11 +10,12 @@ APP_DIR="$DATA_DIR/app"
 mkdir -p "$APP_DIR/data"
 
 # Copy source from the store to the writable location.
-cp @SOURCE_DIR@/app.py "$APP_DIR/"
-cp @SOURCE_DIR@/bookshelf.py "$APP_DIR/"
-cp @SOURCE_DIR@/readarr.py "$APP_DIR/"
-cp @SOURCE_DIR@/lazylibrarian.py "$APP_DIR/"
-cp @SOURCE_DIR@/oidc.py "$APP_DIR/"
+# Use install (not cp) so it overwrites read-only files from previous runs.
+install -m 0644 @SOURCE_DIR@/app.py "$APP_DIR/"
+install -m 0644 @SOURCE_DIR@/bookshelf.py "$APP_DIR/"
+install -m 0644 @SOURCE_DIR@/readarr.py "$APP_DIR/"
+install -m 0644 @SOURCE_DIR@/lazylibrarian.py "$APP_DIR/"
+install -m 0644 @SOURCE_DIR@/oidc.py "$APP_DIR/"
 cp -r @SOURCE_DIR@/templates "$APP_DIR/"
 cp -r @SOURCE_DIR@/static "$APP_DIR/"
 
